@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technician_Info_Level_1 // Terminal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=JetBrains+Mono:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-pink: #ff0055;
+            --neon-blue: #00f2ff;
+            --neon-green: #00ff41;
+            --dark-bg: #0a0a0c;
+            --card-bg: rgba(20, 20, 25, 0.8);
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: white;
+            font-family: 'JetBrains+Mono', monospace;
+            margin: 0;
+            overflow-x: hidden;
+            background-image: 
+                linear-gradient(rgba(10, 10, 12, 0.9), rgba(10, 10, 12, 0.9)),
+                url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=2070');
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        /* Глітч-ефект для заголовків */
+        .glitch {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            text-transform: uppercase;
+            position: relative;
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 2px solid var(--neon-pink);
+            background: radial-gradient(circle, rgba(255, 0, 85, 0.1) 0%, transparent 70%);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 50px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--neon-blue);
+            padding: 20px;
+            position: relative;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 85% 100%, 0 100%);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            box-shadow: 0 0 20px var(--neon-blue);
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: var(--neon-pink);
+            border-bottom: 1px solid var(--neon-pink);
+            padding-bottom: 10px;
+        }
+
+        .status-bar {
+            width: 100%;
+            height: 5px;
+            background: #333;
+            margin-top: 10px;
+        }
+
+        .progress {
+            height: 100%;
+            background: var(--neon-green);
+            box-shadow: 0 0 10px var(--neon-green);
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 3px 8px;
+            margin: 5px;
+            border: 1px solid var(--neon-green);
+            font-size: 0.8rem;
+            color: var(--neon-green);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            font-size: 0.7rem;
+            color: #555;
+            border-top: 1px solid #222;
+        }
+
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+
+        .scanline {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 10px;
+            background: rgba(0, 242, 255, 0.03);
+            animation: scanline 8s linear infinite;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="scanline"></div>
+
+    <header>
+        <div class="glitch" data-text="TECH_STUDENT_01">TECH_STUDENT_01</div>
+        <p style="letter-spacing: 5px;">СТУДЕНТ-ТЕХНІК // 1 КУРС</p>
+        <div id="typing-text" style="color: var(--neon-green); margin-top: 20px;"></div>
+    </header>
+
+    <div class="container">
+        <h2 style="color: var(--neon-blue); border-left: 4px solid var(--neon-blue); padding-left: 15px;">> ОПЕРАЦІЙНІ_НАВИЧКИ</h2>
+        
+        <div class="grid">
+            <div class="card">
+                <h3>HARDWARE_REPO</h3>
+                <p>Збірка та діагностика ПК. Розуміння архітектури x86-64.</p>
+                <div class="tag">Материнські плати</div>
+                <div class="tag">БП</div>
+                <div class="tag">CPU/GPU</div>
+                <div class="status-bar"><div class="progress" style="width: 85%;"></div></div>
+            </div>
+
+            <div class="card">
+                <h3>SOFT_MODDING</h3>
+                <p>Встановлення та налаштування ОС (Windows/Linux). Робота з BIOS/UEFI.</p>
+                <div class="tag">Terminal</div>
+                <div class="tag">VirtualBox</div>
+                <div class="tag">Drivers</div>
+                <div class="status-bar"><div class="progress" style="width: 70%;"></div></div>
+            </div>
+
+            <div class="card">
+                <h3>NET_RUNNING</h3>
+                <p>Базове проектування локальних мереж. Обтиск кабелів RJ-45.</p>
+                <div class="tag">TCP/IP</div>
+                <div class="tag">Cisco Packet Tracer</div>
+                <div class="status-bar"><div class="progress" style="width: 60%;"></div></div>
+            </div>
+        </div>
+
+        <h2 style="color: var(--neon-pink); border-left: 4px solid var(--neon-pink); padding-left: 15px; margin-top: 60px;">> ПОТОЧНІ_ПРОЕКТИ</h2>
+        
+        <div class="card" style="margin-top: 20px; border-color: var(--neon-pink);">
+            <h3>PROJECT: TERMINAL_PORTFOLIO</h3>
+            <p>Створення адаптивного веб-інтерфейсу для демонстрації кваліфікації техніка інформатика.</p>
+            <p><strong>Stack:</strong> HTML5, CSS3, JavaScript (Core).</p>
+            <p><em>Status: Оптимізація бази даних... [COMPLETE]</em></p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 // SYSTEM_ID: TECH-INF-L1-2024 // НІЯКИХ ПРАВ НЕ ЗАХИЩЕНО - ЦЕ КІБЕРПАНК</p>
+    </footer>
+
+    <script>
+        const text = "Initializing system... Accessing skills database... Identity confirmed.";
+        let i = 0;
+        function typeWriter() {
+            if (i < text.length) {
+                document.getElementById("typing-text").innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, 50);
+            }
+        }
+        window.onload = typeWriter;
+    </script>
+</body>
+</html>
